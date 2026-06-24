@@ -1,6 +1,7 @@
 import { useCallback, useRef, useState } from 'react';
 import isEqual from 'fast-deep-equal';
 import { getStatus } from '../../get-status';
+import { useCallbackRef } from '../use-callback-ref/use-callback-ref';
 import { clearListState } from '../../lists';
 import { getPath } from '../../paths';
 import {
@@ -115,9 +116,8 @@ export function useFormStatus<Values extends Record<string, any>>({
     setDirty(clearedState, currentDirty !== dirty);
   }, []);
 
-  const isTouched: GetFieldStatus<Values> = useCallback(
-    (path) => getStatus(touchedRef.current, path),
-    []
+  const isTouched: GetFieldStatus<Values> = useCallbackRef((path) =>
+    getStatus(touchedRef.current, path)
   );
 
   const clearFieldDirty: ClearFieldDirty = useCallback(
@@ -139,7 +139,7 @@ export function useFormStatus<Values extends Record<string, any>>({
     []
   );
 
-  const isDirty: GetFieldStatus<Values> = useCallback((path) => {
+  const isDirty: GetFieldStatus<Values> = useCallbackRef((path) => {
     if (path) {
       const overriddenValue = getPath(path, dirtyRef.current);
       if (typeof overriddenValue === 'boolean') {
@@ -157,10 +157,10 @@ export function useFormStatus<Values extends Record<string, any>>({
     }
 
     return !isEqual($values.refValues.current, $values.valuesSnapshot.current);
-  }, []);
+  });
 
-  const getDirty = useCallback(() => dirtyRef.current, []);
-  const getTouched = useCallback(() => touchedRef.current, []);
+  const getDirty = useCallbackRef(() => dirtyRef.current);
+  const getTouched = useCallbackRef(() => touchedRef.current);
 
   return {
     touchedState,

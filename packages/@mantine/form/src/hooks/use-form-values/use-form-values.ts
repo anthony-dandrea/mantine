@@ -1,4 +1,5 @@
 import { useCallback, useRef, useState } from 'react';
+import { useCallbackRef } from '../use-callback-ref/use-callback-ref';
 import { getPath, setPath } from '../../paths';
 import { FormMode } from '../../types';
 
@@ -132,8 +133,8 @@ export function useFormValues<Values extends Record<PropertyKey, any>>({
     });
   }, [setValues]);
 
-  const getValues = useCallback(() => refValues.current, []);
-  const getValuesSnapshot = useCallback(() => valuesSnapshot.current, []);
+  const getValues = useCallbackRef(() => refValues.current);
+  const getValuesSnapshot = useCallbackRef(() => valuesSnapshot.current);
 
   const resetField = useCallback(
     (path: PropertyKey, subscribers?: (SetFieldValueSubscriber<Values> | null | undefined)[]) => {

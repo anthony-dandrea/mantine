@@ -1,4 +1,5 @@
 import { useCallback, useRef, useState } from 'react';
+import { useCallbackRef } from '../use-callback-ref/use-callback-ref';
 
 export interface $FormValidating {
   validating: boolean;
@@ -26,7 +27,7 @@ export function useFormValidating(): $FormValidating {
     setFormValidatingState(value);
   }, []);
 
-  const isValidating = useCallback((path?: string) => {
+  const isValidating = useCallbackRef((path?: string) => {
     if (path) {
       return !!validatingRef.current[path];
     }
@@ -34,7 +35,7 @@ export function useFormValidating(): $FormValidating {
       return true;
     }
     return Object.values(validatingRef.current).some(Boolean);
-  }, []);
+  });
 
   const getAbortSignal = useCallback((path: string) => {
     abortControllers.current[path]?.abort();
