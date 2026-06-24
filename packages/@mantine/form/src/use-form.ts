@@ -368,42 +368,32 @@ export function useForm<
     reset();
   }, []);
 
-  const isValid = useCallback(
-    (path?: string) => {
-      const signal = new AbortController().signal;
-      if (path) {
-        const result = validateFieldValue(
-          path,
-          rules,
-          $values.refValues.current,
-          resolveValidationError,
-          signal
-        );
-        if (result instanceof Promise) {
-          return result.then((r) => !r.hasError);
-        }
-        return !result.hasError;
-      }
-      const result = validateValues(
+  const isValid = (path?: string) => {
+    const signal = new AbortController().signal;
+    if (path) {
+      const result = validateFieldValue(
+        path,
         rules,
         $values.refValues.current,
         resolveValidationError,
         signal
       );
       if (result instanceof Promise) {
-        return result.then((r) => !r.hasErrors);
+        return result.then((r) => !r.hasError);
       }
-      return !result.hasErrors;
-    },
-    [rules, resolveValidationError]
-  );
+      return !result.hasError;
+    }
+    const result = validateValues(rules, $values.refValues.current, resolveValidationError, signal);
+    if (result instanceof Promise) {
+      return result.then((r) => !r.hasErrors);
+    }
+    return !result.hasErrors;
+  };
 
   const key: Key<Values> = (path) => `${formKey}-${String(path)}-${fieldKeys[String(path)] || 0}`;
 
-  const getInputNode: GetInputNode<Values> = useCallback(
-    (path) => document.querySelector(`[data-path="${getDataPath(name, path)}"]`),
-    []
-  );
+  const getInputNode: GetInputNode<Values> = (path) =>
+    document.querySelector(`[data-path="${getDataPath(name, path)}"]`);
 
   const resetField = useCallback(
     (path: PropertyKey) => {

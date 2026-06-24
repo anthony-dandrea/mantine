@@ -115,10 +115,7 @@ export function useFormStatus<Values extends Record<string, any>>({
     setDirty(clearedState, currentDirty !== dirty);
   }, []);
 
-  const isTouched: GetFieldStatus<Values> = useCallback(
-    (path) => getStatus(touchedRef.current, path),
-    []
-  );
+  const isTouched: GetFieldStatus<Values> = (path) => getStatus(touchedRef.current, path);
 
   const clearFieldDirty: ClearFieldDirty = useCallback(
     (path) =>
@@ -139,7 +136,7 @@ export function useFormStatus<Values extends Record<string, any>>({
     []
   );
 
-  const isDirty: GetFieldStatus<Values> = useCallback((path) => {
+  const isDirty: GetFieldStatus<Values> = (path) => {
     if (path) {
       const overriddenValue = getPath(path, dirtyRef.current);
       if (typeof overriddenValue === 'boolean') {
@@ -157,10 +154,10 @@ export function useFormStatus<Values extends Record<string, any>>({
     }
 
     return !isEqual($values.refValues.current, $values.valuesSnapshot.current);
-  }, []);
+  };
 
-  const getDirty = useCallback(() => dirtyRef.current, []);
-  const getTouched = useCallback(() => touchedRef.current, []);
+  const getDirty = () => dirtyRef.current;
+  const getTouched = () => touchedRef.current;
 
   return {
     touchedState,

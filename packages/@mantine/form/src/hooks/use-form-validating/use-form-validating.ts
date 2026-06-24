@@ -26,7 +26,7 @@ export function useFormValidating(): $FormValidating {
     setFormValidatingState(value);
   }, []);
 
-  const isValidating = useCallback((path?: string) => {
+  const isValidating = (path?: string) => {
     if (path) {
       return !!validatingRef.current[path];
     }
@@ -34,7 +34,7 @@ export function useFormValidating(): $FormValidating {
       return true;
     }
     return Object.values(validatingRef.current).some(Boolean);
-  }, []);
+  };
 
   const getAbortSignal = useCallback((path: string) => {
     abortControllers.current[path]?.abort();
